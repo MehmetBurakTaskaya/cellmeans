@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw downloads and the embeddings built from them: ~640 MB, and both are
+# rebuilt by scripts/download_data.py and scripts/preprocess_data.py.
+data/
