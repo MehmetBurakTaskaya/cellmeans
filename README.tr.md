@@ -146,6 +146,21 @@ k-means ailesinde ise 0,43 – 0,80. Süreler karşılaştırılabilir değil �
 grafiği bir kez kuruluyor ve sayılmıyor — dolayısıyla bu, hız değil uyum hakkında
 bir ifade.
 
+Bütün mesele tek bir resimde. Her veri setinde ve her k'da dört k-means türevi
+üst üste biniyor; önemli olan fark, bu demet ile kesik çizgi arasında:
+
+![Dört k-means türevi ve aynı küme sayısına ayarlanmış Leiden için, beş veri setinde k'ya karşı etiketlerle uyum](figures/agreement-against-k.png)
+
+Hücrelerin kendisinde ise k-means türevlerinin anlaşamadığı şey hangi
+popülasyonların var olduğu değil, büyük popülasyonun nereden kesileceği:
+
+![Aynı pankreas hücreleri bir UMAP üzerinde dört ayrı renklendirmeyle: etiketli hücre tipine, Lloyd'a, e-means'e ve Leiden'a göre](figures/panels-pancreas.png)
+
+Pankreas kolay vaka: birbirinden ayrık birkaç ada ve her yöntem onları buluyor.
+Anlaşmazlık soldaki büyük beta hücresi adasının içinde; Lloyd ile e-means onu
+farklı yerlerden bölüyor ve bu tohumdaki 0,59 ile 0,68 ARI farkının çoğu buradan
+geliyor.
+
 ### Toplamda ne diyor
 
 e-means, bu tür veride makalenin dediğini yapıyor; pratikte önemli iki kayıtla.
@@ -160,8 +175,11 @@ değil — Leiden.
 
 30 Kasım 2026'da, e-means'in kaynak kodu okunduktan ve veri setleri seçildikten
 sonra, ama herhangi bir veri setinde tek bir kümeleme koşulmadan önce kaydedildi.
+Aşağıdaki metin kaydın kendisi; yalnızca etiketler yayım için düzeltildi — daha
+önceki bir taslak son üçünü H4, H5 ve H6 diye numaralandırıyordu. Sonuç tabloları
+da numarayla değil, içerdikleri şeyin adıyla anılıyor.
 
-**Tekrarlama.** Her veri seti ve her k için, e-means Lloyd'un 25 yinelemedeki
+**H1. Tekrarlama.** Her veri seti ve her k için, e-means Lloyd'un 25 yinelemedeki
 kaybına eşit ya da altında bir k-means kaybına ulaşmak için kaç epoch'a ihtiyaç
 duyuyor? e-means bir "anytime" algoritması değil (batch boyu ve adım çizelgesi T
 epoch bütçesine bağlı), dolayısıyla her bütçe ayrı bir koşu. Bütçeler:
@@ -170,29 +188,29 @@ merkezlerinden elde edilen Lloyd kaybına eşit ya da altında olan en küçük 
 Raporlanan: bootstrap aralığıyla birlikte medyan T\* ve hedefe on epoch içinde varan
 tohumların oranı.
 
-**H4. Daha düşük bir k-means kaybı, etiketli hücre tipleriyle daha iyi uyuma
+**H2. Daha düşük bir k-means kaybı, etiketli hücre tipleriyle daha iyi uyuma
 dönüşmez.**
 Birincil karşılaştırma: varsayılanlarıyla e-means (5 epoch) ile 25 yineleme koşan
 Lloyd; aynı tohumlar, aynı başlangıç merkezleri. Her veri seti ve k için, kayıptaki
 ve etiketlere karşı düzeltilmiş Rand endeksindeki (ARI) ve normalize edilmiş karşılıklı
-bilgideki (NMI) eşleştirilmiş fark. H4 bir yapılandırmada, e-means'in kaybı daha
+bilgideki (NMI) eşleştirilmiş fark. H2 bir yapılandırmada, e-means'in kaybı daha
 düşükken ARI farkının %95 aralığı tamamen sıfırın üstünde kalıyorsa *çelişir*; kayıp
 daha düşükken ARI aralığı sıfırı içeriyor ya da altında kalıyorsa *desteklenir*.
-Kaybın daha düşük olmadığı yerde o yapılandırma H4 hakkında bir şey söylemez.
+Kaybın daha düşük olmadığı yerde o yapılandırma H2 hakkında bir şey söylemez.
 İkincil: bir veri seti ve k içinde bütün yöntemlerin bütün koşuları üzerinden kayıp
 ile ARI arasındaki Spearman korelasyonu.
 
-**H5. e-means'in küme atamaları tohumdan tohuma Lloyd'unkinden daha çok değişir.**
+**H3. e-means'in küme atamaları tohumdan tohuma Lloyd'unkinden daha çok değişir.**
 Kararlılık, aynı yöntemin farklı tohumlarla elde ettiği bölümlemeler arasındaki
-ortalama ikili ARI. H5, (e-means kararlılığı eksi Lloyd-25 kararlılığı) için %95
+ortalama ikili ARI. H3, (e-means kararlılığı eksi Lloyd-25 kararlılığı) için %95
 aralık tamamen sıfırın altındaysa *desteklenir*, tamamen üstündeyse *çelişir*, aksi
 halde kararsızdır.
 
-**H6. Süre ve epoch tasarrufu hücre sayısıyla büyür; on binlerce hücrede küçüktür,
+**H4. Süre ve epoch tasarrufu hücre sayısıyla büyür; on binlerce hücrede küçüktür,
 bir milyonda belirgindir.**
 Hızlanma, 25 yineleme koşan Lloyd'un eğitim süresinin, Lloyd'un kaybına ulaşan en
 küçük bütçeli e-means koşusunun eğitim süresine bölümü; epoch oranı ise 25 / T\*.
-H6, verilen bir k için bir milyon hücredeki hızlanma on bin hücredekini aşıyorsa ve
+H4, verilen bir k için bir milyon hücredeki hızlanma on bin hücredekini aşıyorsa ve
 oranlarının %95 aralığı 1'in üstündeyse *desteklenir*. En büyük gerçek veri setinin
 üstündeki boyutlar yeniden örneklemedir, gerçek değildir ve öyle raporlanır.
 
@@ -250,7 +268,8 @@ python -m venv .venv && .venv/bin/pip install -e .[test]
 .venv/bin/python scripts/run_benchmark.py      # eşleştirilmiş kıyaslama, results/'a
 .venv/bin/python scripts/run_leiden.py         # Leiden referansı
 .venv/bin/python scripts/run_scaling.py        # yeniden örneklenmiş ölçek deneyi
-.venv/bin/python scripts/make_report.py        # özet tabloları ve yukarıdaki şekiller
+.venv/bin/python scripts/make_report.py        # özet tabloları ve şekillerin çoğu
+.venv/bin/python scripts/make_panels.py        # bir veri setinin UMAP panelleri
 .venv/bin/python -m pytest                     # 14 test
 ```
 

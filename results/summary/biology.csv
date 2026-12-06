@@ -1,4 +1,4 @@
-dataset,n_cells,k,k_multiplier,n_seeds,loss_rel_diff_pct,loss_rel_diff_pct_lo,loss_rel_diff_pct_hi,ari_diff,ari_diff_lo,ari_diff_hi,nmi_diff,nmi_diff_lo,nmi_diff_hi,h4,n_runs_all_methods,spearman_loss_ari,spearman_loss_ari_lo,spearman_loss_ari_hi
+dataset,n_cells,k,k_multiplier,n_seeds,loss_rel_diff_pct,loss_rel_diff_pct_lo,loss_rel_diff_pct_hi,ari_diff,ari_diff_lo,ari_diff_hi,nmi_diff,nmi_diff_lo,nmi_diff_hi,verdict,n_runs_all_methods,spearman_loss_ari,spearman_loss_ari_lo,spearman_loss_ari_hi
 pancreas,8568,7,0.5,20,2.43593,-1.54639,6.7395,0.0620071,0.00453476,0.11872,0.0248884,0.000309847,0.0488125,not informative (loss not lower),320,-0.273037,-0.373043,-0.163635
 pancreas,8568,14,1,20,3.44591,0.202961,6.6508,-0.0482605,-0.0866792,-0.0120674,-0.0279436,-0.0424917,-0.01379,not informative (loss not lower),320,-0.387625,-0.487939,-0.278936
 pancreas,8568,28,2,20,0.591883,-0.611641,1.86363,-0.00340562,-0.0145221,0.00718578,-0.000515158,-0.00389235,0.00266891,not informative (loss not lower),320,-0.734829,-0.784329,-0.674776

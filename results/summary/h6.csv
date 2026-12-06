@@ -1,4 +1,0 @@
-k,n_small,n_large,n_seeds_to_target_small,n_seeds_to_target_large,speedup_ratio_to_target,speedup_ratio_to_target_lo,speedup_ratio_to_target_hi,n_seeds_default_budget_small,n_seeds_default_budget_large,speedup_ratio_default_budget,speedup_ratio_default_budget_lo,speedup_ratio_default_budget_hi,h6
-10,10000,1000000,5,4,1.18827,0.615086,2.00194,10,10,1.27427,1.18602,1.39566,undecided
-40,10000,1000000,8,7,1.2792,0.750438,2.14304,10,10,1.21107,1.17412,1.252,undecided
-160,10000,1000000,10,10,1.93495,1.48845,2.55814,10,10,1.35689,1.32012,1.39463,supported

@@ -145,6 +145,22 @@ against 0.43 to 0.80 for the k-means family. The timings are not comparable — 
 neighbour graph is built once and is not counted — so this is a statement about
 agreement, not speed.
 
+The whole case is in one picture. Across every dataset and every k, the four
+k-means variants lie on top of each other, and the gap that matters is between that
+bundle and the dashed line:
+
+![Agreement with the annotation against k, for the four k-means variants and for Leiden tuned to the same number of clusters, on each of the five datasets](figures/agreement-against-k.png)
+
+And on the cells themselves, what the k-means variants disagree about is where to
+cut the one large population, not which populations exist:
+
+![The same pancreas cells in a UMAP, coloured four ways: by annotated cell type, by Lloyd, by e-means and by Leiden](figures/panels-pancreas.png)
+
+The pancreas is the friendly case: a few well-separated islands, and every method
+finds them. The disagreement is inside the big beta-cell island on the left, which
+Lloyd and e-means each split differently, and that split is most of the difference
+between their ARI of 0.59 and 0.68 on this seed.
+
 ### What this adds up to
 
 e-means does what the paper says on data of this kind, with two qualifications that
@@ -158,9 +174,12 @@ the goal is cell types, none of this is the lever — Leiden is.
 ## Hypotheses as registered
 
 Registered on 30 November 2026, after reading the e-means source code and
-choosing the datasets, and before any clustering run on any dataset.
+choosing the datasets, and before any clustering run on any dataset. The wording
+below is the registration; only the labels have been tidied for publication, where
+an earlier draft numbered the last three H4, H5 and H6. The result tables are named
+after what they hold rather than after a number.
 
-**Replication.** For every dataset and every k, how many epochs does e-means
+**H1. Replication.** For every dataset and every k, how many epochs does e-means
 need to reach a k-means loss at or below the loss of Lloyd's algorithm after
 25 iterations? e-means is not an anytime algorithm (its batch size and step
 schedule depend on the epoch budget T), so each budget is a separate run.
@@ -169,31 +188,31 @@ smallest budget whose final loss is at or below the Lloyd loss obtained from
 the same initial centroids. Reported: median T* with a bootstrap interval and
 the fraction of seeds that reach the target within 10 epochs.
 
-**H4. A lower k-means loss does not translate into better agreement with
+**H2. A lower k-means loss does not translate into better agreement with
 annotated cell types.**
 Primary contrast: e-means with its defaults (5 epochs) against Lloyd with 25
 iterations, same seeds and same initial centroids. For each dataset and k,
 the paired difference in loss and in adjusted Rand index (ARI) and normalised
-mutual information (NMI) against the annotation. H4 is *contradicted* in a
+mutual information (NMI) against the annotation. H2 is *contradicted* in a
 configuration when e-means has the lower loss and the 95% interval of the ARI
 difference lies entirely above zero. It is *supported* when the loss is lower
 and the ARI interval includes zero or lies below it. Where the loss is not
-lower, the configuration says nothing about H4. Secondary: the Spearman
+lower, the configuration says nothing about H2. Secondary: the Spearman
 correlation between loss and ARI over all runs of all methods within a
 dataset and k.
 
-**H5. e-means' cluster assignments vary more from seed to seed than Lloyd's.**
+**H3. e-means' cluster assignments vary more from seed to seed than Lloyd's.**
 Stability is the mean pairwise ARI between the partitions obtained from
-different seeds by the same method. H5 is *supported* in a configuration when
+different seeds by the same method. H3 is *supported* in a configuration when
 the 95% interval of (stability of e-means minus stability of Lloyd, 25
 iterations) lies entirely below zero, *contradicted* when it lies entirely
 above zero, and undecided otherwise.
 
-**H6. The saving in time and epochs grows with the number of cells; it is
+**H4. The saving in time and epochs grows with the number of cells; it is
 small at tens of thousands of cells and clear at a million.**
 Speed-up is the training time of Lloyd with 25 iterations divided by the
 training time of the e-means run with the smallest budget that reaches
-Lloyd's loss; the epoch ratio is 25 / T*. H6 is *supported* for a given k
+Lloyd's loss; the epoch ratio is 25 / T*. H4 is *supported* for a given k
 when the speed-up at one million cells exceeds the speed-up at ten thousand
 cells with a 95% interval of their ratio above 1. Sizes above the largest
 real dataset are resampled, not real, and are reported as such.
@@ -252,7 +271,8 @@ python -m venv .venv && .venv/bin/pip install -e .[test]
 .venv/bin/python scripts/run_benchmark.py      # the paired benchmark, into results/
 .venv/bin/python scripts/run_leiden.py         # the Leiden reference
 .venv/bin/python scripts/run_scaling.py        # the resampled scaling experiment
-.venv/bin/python scripts/make_report.py        # summary tables and the figures above
+.venv/bin/python scripts/make_report.py        # summary tables and most of the figures
+.venv/bin/python scripts/make_panels.py        # the UMAP panels of one dataset
 .venv/bin/python -m pytest                     # 14 tests
 ```
 

@@ -1,4 +1,4 @@
-dataset,n_cells,k,k_multiplier,n_seeds,stability_lloyd,stability_lloyd_lo,stability_lloyd_hi,stability_emeans,stability_emeans_lo,stability_emeans_hi,stability_diff,stability_diff_lo,stability_diff_hi,h5
+dataset,n_cells,k,k_multiplier,n_seeds,stability_lloyd,stability_lloyd_lo,stability_lloyd_hi,stability_emeans,stability_emeans_lo,stability_emeans_hi,stability_diff,stability_diff_lo,stability_diff_hi,verdict
 pancreas,8568,7,0.5,20,0.700061,0.612916,0.778548,0.752516,0.705038,0.804702,0.0524548,-0.0223333,0.143997,undecided
 pancreas,8568,14,1,20,0.774508,0.736371,0.82198,0.698268,0.662981,0.739283,-0.0762401,-0.126056,-0.0305139,supported
 pancreas,8568,28,2,20,0.667427,0.63756,0.699697,0.654283,0.62973,0.678754,-0.0131438,-0.0399734,0.0193703,undecided

@@ -206,3 +206,64 @@ def convergence(traces: pd.DataFrame, runs: pd.DataFrame, dataset: str, k: int, 
     ax.legend(fontsize=7.5, loc="upper right")
     fig.savefig(path)
     plt.close(fig)
+
+
+def agreement_against_k(runs: pd.DataFrame, leiden: pd.DataFrame, path: Path) -> None:
+    """Agreement with the annotation as k changes, for every method and for Leiden."""
+    datasets = _ds_order(runs)
+    fig, axes = plt.subplots(1, len(datasets), figsize=(2.05 * len(datasets), 2.6), sharey=True)
+    axes = np.atleast_1d(axes)
+    for ax, name in zip(axes, datasets):
+        sub = runs[runs["dataset"] == name]
+        for method in (REFERENCE, EMEANS_DEFAULT, "minibatch_sklearn", "kmeanspp_sklearn"):
+            group = sub[sub["method"] == method].groupby("k")["ari"].median()
+            if group.empty:
+                continue
+            colour = METHOD_COLOURS.get(method, OTHER)
+            ax.plot(group.index, group.values, marker="o", ms=3.5, lw=1.3, color=colour,
+                    zorder=3 if method in METHOD_COLOURS else 2)
+        ref = leiden[leiden["dataset"] == name].groupby("k_target")["ari"].median()
+        if not ref.empty:
+            ax.plot(ref.index, ref.values, marker="s", ms=3.5, lw=1.3, ls="--", color="#117a5e", zorder=4)
+        truth = sub[sub["k_multiplier"] == 1]["k"]
+        if not truth.empty:
+            ax.axvline(float(truth.iloc[0]), color=MUTED, lw=0.7, ls=":", zorder=1)
+        ax.set_xscale("log")
+        ax.set_xticks(sorted(sub["k"].unique()), [str(int(v)) for v in sorted(sub["k"].unique())],
+                      fontsize=7)
+        ax.minorticks_off()
+        ax.set_title(DATASET_LABELS[name])
+        ax.set_xlabel("k")
+    axes[0].set_ylabel("ARI with annotation")
+    axes[0].set_ylim(0, 1)
+    handles = [Line2D([], [], color=METHOD_COLOURS[m], marker="o", ls="-", ms=4, label=METHOD_LABELS[m])
+               for m in (REFERENCE, EMEANS_DEFAULT, "minibatch_sklearn")]
+    handles.append(Line2D([], [], color=OTHER, marker="o", ls="-", ms=4, label="k-means++ (scikit-learn)"))
+    handles.append(Line2D([], [], color="#117a5e", marker="s", ls="--", ms=4, label="Leiden at the same k"))
+    fig.legend(handles=handles, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.17), fontsize=7.5)
+    fig.text(0.5, -0.24, "dotted line: one centroid per annotated cell type", ha="center",
+             fontsize=7, color=MUTED)
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def embedding_panels(coords: np.ndarray, panels: list[tuple[str, np.ndarray]], path: Path) -> None:
+    """One scatter of the same cells per panel, coloured by the labels of that panel."""
+    fig, axes = plt.subplots(1, len(panels), figsize=(2.5 * len(panels), 2.7))
+    axes = np.atleast_1d(axes)
+    order = np.random.default_rng(0).permutation(len(coords))
+    for ax, (title, labels) in zip(axes, panels):
+        values = np.asarray(labels)[order]
+        codes = pd.factorize(values)[0]
+        palette = plt.get_cmap("tab20")(np.linspace(0, 1, 20))
+        ax.scatter(coords[order, 0], coords[order, 1], s=1.1, linewidths=0,
+                   c=palette[codes % 20], rasterized=True)
+        ax.set_title(f"{title}\n{len(set(values))} groups", fontsize=8.5)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.grid(visible=False)
+        for spine in ax.spines.values():
+            spine.set_visible(True)
+            spine.set_color(GRID)
+    fig.savefig(path)
+    plt.close(fig)

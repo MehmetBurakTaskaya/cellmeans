@@ -117,7 +117,7 @@ def _excludes_zero(low: float, high: float) -> int:
     return int(np.sign(low)) if low * high > 0 else 0
 
 
-def h4_table(methods: pd.DataFrame, runs: pd.DataFrame, keys=KEYS) -> pd.DataFrame:
+def biology_table(methods: pd.DataFrame, runs: pd.DataFrame, keys=KEYS) -> pd.DataFrame:
     """Loss against agreement: default e-means minus Lloyd-25, per configuration."""
     rows = []
     default = methods[methods["method"] == EMEANS_DEFAULT]
@@ -134,14 +134,14 @@ def h4_table(methods: pd.DataFrame, runs: pd.DataFrame, keys=KEYS) -> pd.DataFra
         row = {c: m[c] for c in keys} | {"n_seeds": m["n_seeds"]}
         for column in ("loss_rel_diff_pct", "ari_diff", "nmi_diff"):
             row.update({name: m[name] for name in (column, f"{column}_lo", f"{column}_hi")})
-        row["h4"] = verdict
+        row["verdict"] = verdict
         row["n_runs_all_methods"] = len(group)
         row.update(_with_ci("spearman_loss_ari", stats.spearman_ci(group["loss"], group["ari"])))
         rows.append(row)
     return pd.DataFrame(rows)
 
 
-def h5_table(methods: pd.DataFrame, keys=KEYS) -> pd.DataFrame:
+def stability_table(methods: pd.DataFrame, keys=KEYS) -> pd.DataFrame:
     """Seed-to-seed stability: default e-means against Lloyd-25."""
     reference = methods[methods["method"] == REFERENCE].set_index(keys)
     rows = []
@@ -156,12 +156,12 @@ def h5_table(methods: pd.DataFrame, keys=KEYS) -> pd.DataFrame:
             "stability_emeans_hi": m["stability_hi"],
             "stability_diff": m["stability_diff"], "stability_diff_lo": m["stability_diff_lo"],
             "stability_diff_hi": m["stability_diff_hi"],
-            "h5": {-1: "supported", 0: "undecided", 1: "contradicted"}[sign],
+            "verdict": {-1: "supported", 0: "undecided", 1: "contradicted"}[sign],
         })
     return pd.DataFrame(rows)
 
 
-def h6_table(scaling_runs: pd.DataFrame, n_boot: int = stats.N_BOOT, seed: int = 0) -> pd.DataFrame:
+def scaling_table(scaling_runs: pd.DataFrame, n_boot: int = stats.N_BOOT, seed: int = 0) -> pd.DataFrame:
     """Does the speed-up grow from the smallest to the largest size? Per k.
 
     Seeds at different sizes are different data, so the two sizes are
@@ -201,9 +201,9 @@ def h6_table(scaling_runs: pd.DataFrame, n_boot: int = stats.N_BOOT, seed: int =
         low = row["speedup_ratio_to_target_lo"]
         high = row["speedup_ratio_to_target_hi"]
         if np.isnan(low):
-            row["h6"] = "not evaluable (target not reached at one of the sizes)"
+            row["verdict"] = "not evaluable (target not reached at one of the sizes)"
         else:
-            row["h6"] = "supported" if low > 1 else ("contradicted" if high < 1 else "undecided")
+            row["verdict"] = "supported" if low > 1 else ("contradicted" if high < 1 else "undecided")
         rows.append(row)
     return pd.DataFrame(rows)
 
