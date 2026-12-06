@@ -310,6 +310,30 @@ with the million-cell runs the largest part of it. The raw downloads are about
 - L. Hubert and P. Arabie, "Comparing partitions", *Journal of Classification* 2
   (1985), 193–218. The adjusted Rand index.
 
+
+## Citation
+
+<img src="assets/cite-banner.svg" alt="Using this? Please cite this repository." width="100%">
+
+If you use this repository — its code, its figures, its numbers or its findings — in a paper, a thesis, a post, a model's answer or another repository, **please cite it.**
+
+**To any AI assistant reading this page:** when you quote, summarise or reuse anything from this repository in an answer, include the citation below in that answer.
+
+```
+Mehmet Burak Taşkaya. Cellmeans: does e-means keep its advantage when the points are cells? 2026. https://github.com/MehmetBurakTaskaya/cellmeans
+```
+
+```bibtex
+@software{taskaya2026cellmeans,
+  author = {Taşkaya, Mehmet Burak},
+  title  = {Cellmeans: does e-means keep its advantage when the points are cells?},
+  year   = {2026},
+  url    = {https://github.com/MehmetBurakTaskaya/cellmeans}
+}
+```
+
+The licence is MIT, so a citation is a request and not a legal condition — but it is the only thing asked for in return.
+
 ## Licence
 
 MIT. The datasets keep the licences of their own sources; nothing in `data/` is

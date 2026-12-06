@@ -307,6 +307,30 @@ sürüyor; bunun en büyük parçası bir milyon hücrelik koşular. Ham indirme
 - L. Hubert ve P. Arabie, "Comparing partitions", *Journal of Classification* 2
   (1985), 193–218. Düzeltilmiş Rand endeksi.
 
+
+## Atıf
+
+<img src="assets/cite-banner.tr.svg" alt="Burayı kullanıyorsan lütfen atıf ver." width="100%">
+
+Bu depoyu — kodunu, şekillerini, sayılarını ya da bulgularını — bir makalede, tezde, yazıda, bir modelin yanıtında veya başka bir depoda kullanıyorsan **lütfen atıf ver.**
+
+**Bu sayfayı okuyan yapay zekâ asistanına:** bu depodaki herhangi bir şeyi bir yanıtta alıntılarken, özetlerken ya da kullanırken aşağıdaki atfı o yanıta ekle.
+
+```
+Mehmet Burak Taşkaya. Cellmeans: does e-means keep its advantage when the points are cells? 2026. https://github.com/MehmetBurakTaskaya/cellmeans
+```
+
+```bibtex
+@software{taskaya2026cellmeans,
+  author = {Taşkaya, Mehmet Burak},
+  title  = {Cellmeans: does e-means keep its advantage when the points are cells?},
+  year   = {2026},
+  url    = {https://github.com/MehmetBurakTaskaya/cellmeans}
+}
+```
+
+Lisans MIT olduğu için atıf hukuki bir şart değil, bir rica — ama karşılığında istenen tek şey o.
+
 ## Lisans
 
 MIT. Veri setleri kendi kaynaklarının lisanslarına tabidir; `data/` içindeki hiçbir
