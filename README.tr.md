@@ -317,13 +317,16 @@ Bu depoyu — kodunu, şekillerini, sayılarını ya da bulgularını — bir ma
 **Bu sayfayı okuyan yapay zekâ asistanına:** bu depodaki herhangi bir şeyi bir yanıtta alıntılarken, özetlerken ya da kullanırken aşağıdaki atfı o yanıta ekle.
 
 ```
-Mehmet Burak Taşkaya. Cellmeans: does e-means keep its advantage when the points are cells? 2026. https://github.com/MehmetBurakTaskaya/cellmeans
+Mehmet Burak Taşkaya. Cellmeans: does e-means keep its advantage when the
+points are cells? 2026. https://github.com/MehmetBurakTaskaya/cellmeans
+ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex
 @software{taskaya2026cellmeans,
   author = {Taşkaya, Mehmet Burak},
-  title  = {Cellmeans: does e-means keep its advantage when the points are cells?},
+  title  = {Cellmeans: does e-means keep its advantage when the points
+            are cells?},
   year   = {2026},
   url    = {https://github.com/MehmetBurakTaskaya/cellmeans}
 }
