@@ -91,25 +91,40 @@ def epochs_to_target(replication: pd.DataFrame, path: Path) -> None:
 
 
 def loss_versus_agreement(runs: pd.DataFrame, path: Path) -> None:
-    """Every run of every method: k-means loss against ARI with the annotation."""
+    """How far a lower loss moves the agreement with the annotation, per dataset."""
     datasets = _ds_order(runs)
-    fig, axes = plt.subplots(1, len(datasets), figsize=(2.05 * len(datasets), 2.4))
+    fig, axes = plt.subplots(1, len(datasets), figsize=(2.05 * len(datasets), 2.9), sharey=True)
     axes = np.atleast_1d(axes)
     for ax, name in zip(axes, datasets):
-        sub = runs[(runs["dataset"] == name) & (runs["k_multiplier"] == 1)]
-        for method, group in sub.groupby("method"):
-            colour = METHOD_COLOURS.get(method, OTHER)
-            ax.scatter(group["loss"], group["ari"], s=7, alpha=0.75, linewidths=0,
-                       color=colour, zorder=3 if method in METHOD_COLOURS else 2)
+        sub = runs[(runs["dataset"] == name) & (runs["k_multiplier"] == 1)].copy()
+        if sub.empty:
+            continue
+        # Loss as a percentage above the lowest any run of this configuration reached, so the
+        # five panels share one x axis and the spread is readable.
+        floor = sub["loss"].min()
+        sub["excess"] = 100 * (sub["loss"] / floor - 1)
+        others = sub[~sub["method"].isin(METHOD_COLOURS)]
+        ax.scatter(others["excess"], others["ari"], s=9, alpha=0.45, linewidths=0,
+                   color=OTHER, zorder=2)
+        for method, colour in METHOD_COLOURS.items():
+            group = sub[sub["method"] == method]
+            ax.scatter(group["excess"], group["ari"], s=13, alpha=0.9, linewidths=0,
+                       color=colour, zorder=3)
+        rho = sub["loss"].corr(sub["ari"], method="spearman")
         ax.set_title(DATASET_LABELS[name])
-        ax.set_xlabel("k-means loss")
+        ax.text(0.95, 0.06, f"ρ = {rho:+.2f}", transform=ax.transAxes, ha="right",
+                fontsize=8, color=MUTED)
+        ax.set_xlim(-0.4, max(6.0, float(sub["excess"].quantile(0.98))))
         ax.tick_params(labelsize=7.5)
+    axes[len(axes) // 2].set_xlabel("k-means loss, % above the lowest any run of that dataset reached")
     axes[0].set_ylabel("ARI with annotation")
-    handles = [Line2D([], [], color=c, marker="o", ls="", ms=4, label=METHOD_LABELS[m])
+    axes[0].set_ylim(0, 1)
+    handles = [Line2D([], [], color=c, marker="o", ls="", ms=5, label=METHOD_LABELS[m])
                for m, c in METHOD_COLOURS.items()]
-    handles.append(Line2D([], [], color=OTHER, marker="o", ls="", ms=4, label="other methods"))
-    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.16))
-    fig.suptitle("k = one centroid per annotated cell type", y=1.04, fontsize=9, color=MUTED)
+    handles.append(Line2D([], [], color=OTHER, marker="o", ls="", ms=5, label="other methods"))
+    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.14), fontsize=7.5)
+    fig.suptitle("k = one centroid per annotated cell type · ρ is Spearman between loss and ARI",
+                 y=1.03, fontsize=8.5, color=MUTED)
     fig.savefig(path)
     plt.close(fig)
 
